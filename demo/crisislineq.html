@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrisisLineQ — Interactive Demo</title>
+<meta name="description" content="Browser demo of CrisisLineQ, a Java emergency reporting & queue system by Mazarina Fitriyah Idris.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root{
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --color-background-primary:#ffffff; --color-background-secondary:#f5f4f0; --color-background-tertiary:#efede7;
+    --color-background-danger:#FCEBEB; --color-background-success:#EAF3DE;
+    --color-border-primary:#8a867c; --color-border-secondary:#c9c5bb; --color-border-tertiary:#dedad0;
+    --color-border-danger:#E9A9A9; --color-border-success:#B7D39A;
+    --color-text-primary:#1d1c18; --color-text-secondary:#5e5b52; --color-text-tertiary:#8d897e;
+    --color-text-danger:#A32D2D; --color-text-success:#3B6D11;
+    --border-radius-md:8px; --border-radius-lg:12px;
+  }
+  html,body{background:#2a2925;color:var(--color-text-primary)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .demo-bar{font:12px/1.4 ui-monospace,Consolas,monospace;color:#e7e3d8;background:#1b1a15;padding:10px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .demo-bar a{color:#E0775F;text-decoration:none} .demo-bar a:hover{text-decoration:underline}
+  .demo-bar code{background:#33322c;border-radius:4px;padding:1px 6px;color:#fff}
+  .demo-shell{max-width:720px;margin:24px auto;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  @media(max-width:760px){.demo-shell{margin:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <a href="../index.html#crisis">← Back to portfolio</a>
+  <span>Interactive web demo of a Java Swing app · Admin password: <code>admin123</code> · Data resets on reload</span>
+</div>
+<div class="demo-shell">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{min-height:600px;background:var(--color-background-tertiary)}
+.screen{display:none;padding:0}
+.screen.active{display:block}
+
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 20px;display:flex;align-items:center;gap:12px}
+.topbar-logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:32px;height:32px;background:#E24B4A;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff}
+.logo-text{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.logo-sub{font-size:11px;color:var(--color-text-secondary)}
+.back-btn{margin-left:auto;background:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 12px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
+.back-btn:hover{background:var(--color-background-secondary)}
+
+.hero{padding:40px 20px 32px;text-align:center}
+.hero h1{font-size:28px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.hero p{font-size:14px;color:var(--color-text-secondary);margin-bottom:28px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:400px;margin:0 auto}
+.role-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:24px 16px;cursor:pointer;transition:border-color 0.15s,transform 0.1s;text-align:center}
+.role-card:hover{border-color:var(--color-border-primary);transform:translateY(-1px)}
+.role-card i{font-size:32px;color:#E24B4A;display:block;margin-bottom:10px}
+.role-card h2{font-size:15px;font-weight:500;margin-bottom:4px}
+.role-card p{font-size:12px;color:var(--color-text-secondary)}
+
+.section-header{padding:16px 20px 8px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.section-header h2{font-size:16px;font-weight:500}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-red{background:#FCEBEB;color:#A32D2D}
+.badge-green{background:#EAF3DE;color:#3B6D11}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+
+.menu-list{padding:12px}
+.menu-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px 16px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.1s}
+.menu-item:hover{background:var(--color-background-secondary)}
+.menu-item i{font-size:20px;color:#E24B4A;width:24px;text-align:center}
+.menu-item-text{flex:1}
+.menu-item-text h3{font-size:14px;font-weight:500;margin-bottom:2px}
+.menu-item-text p{font-size:12px;color:var(--color-text-secondary)}
+.menu-item .arrow{color:var(--color-text-tertiary);font-size:16px}
+
+.form-body{padding:16px 20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px;font-size:14px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-group select{cursor:pointer}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-primary{width:100%;background:#E24B4A;color:#fff;border:none;border-radius:var(--border-radius-md);padding:11px;font-size:14px;font-weight:500;cursor:pointer;margin-top:6px}
+.btn-primary:hover{background:#C03939}
+.btn-secondary{width:100%;background:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px;font-size:14px;cursor:pointer;color:var(--color-text-primary);margin-top:6px}
+.btn-secondary:hover{background:var(--color-background-secondary)}
+
+.report-table{padding:12px 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;padding:8px 8px;color:var(--color-text-secondary);font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+.tbl td{padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--color-background-secondary)}
+.cat-pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500}
+.cat-1{background:#E6F1FB;color:#185FA5}
+.cat-2{background:#FAEEDA;color:#854F0B}
+.cat-3{background:#FCEBEB;color:#A32D2D}
+.cat-4{background:#F4C0D1;color:#723051}
+.cat-5{background:#F1EFE8;color:#5F5E5A}
+.status-p{background:#FAEEDA;color:#854F0B;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500}
+.status-c{background:#EAF3DE;color:#3B6D11;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:14px 16px}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 12px}
+.stat-card .stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-card .stat-val{font-size:24px;font-weight:500}
+
+.alert{padding:14px 16px;margin:12px 16px;border-radius:var(--border-radius-md);font-size:13px;display:flex;align-items:flex-start;gap:10px}
+.alert-success{background:var(--color-background-success);color:var(--color-text-success);border:0.5px solid var(--color-border-success)}
+.alert-error{background:var(--color-background-danger);color:var(--color-text-danger);border:0.5px solid var(--color-border-danger)}
+.alert i{font-size:16px;margin-top:1px;flex-shrink:0}
+
+.process-card{margin:12px 16px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.process-card-head{background:#FCEBEB;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.process-card-head i{color:#A32D2D;font-size:20px}
+.process-card-head span{font-size:13px;font-weight:500;color:#A32D2D}
+.process-card-body{padding:14px 16px}
+.process-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.process-row .label{color:var(--color-text-secondary)}
+.process-row .val{font-weight:500;text-align:right;max-width:200px}
+.process-actions{display:flex;gap:8px;padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary)}
+.btn-approve{flex:1;background:#EAF3DE;color:#3B6D11;border:0.5px solid #C0DD97;border-radius:var(--border-radius-md);padding:9px;font-size:13px;font-weight:500;cursor:pointer}
+.btn-skip{flex:1;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:9px;font-size:13px;cursor:pointer}
+
+.search-bar{padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.search-bar input{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px 8px 36px;font-size:14px;background:var(--color-background-secondary);color:var(--color-text-primary)}
+.search-wrap{position:relative}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--color-text-secondary);font-size:16px}
+
+.filter-bar{padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:0.5px solid var(--color-border-tertiary)}
+.filter-btn{padding:5px 12px;border-radius:20px;font-size:12px;border:0.5px solid var(--color-border-secondary);background:none;cursor:pointer;color:var(--color-text-secondary)}
+.filter-btn.active{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
+
+.empty{padding:40px 20px;text-align:center;color:var(--color-text-secondary)}
+.empty i{font-size:40px;margin-bottom:10px;display:block;color:var(--color-border-secondary)}
+
+.pwd-screen{padding:40px 20px;text-align:center}
+.pwd-icon{width:60px;height:60px;background:#FCEBEB;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#A32D2D;font-size:28px}
+.pwd-screen h2{font-size:18px;font-weight:500;margin-bottom:6px}
+.pwd-screen p{font-size:13px;color:var(--color-text-secondary);margin-bottom:20px}
+.pwd-input-wrap{position:relative;max-width:280px;margin:0 auto 12px}
+.pwd-input-wrap input{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 38px 10px 12px;font-size:14px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.pwd-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:18px;display:flex}
+
+.overflow-x{overflow-x:auto}
+</style>
+
+<h2 class="sr-only">CrisisLineQ — multi-issue emergency reporting system</h2>
+<div class="app" id="app">
+
+<!-- WELCOME -->
+<div class="screen active" id="s-welcome">
+  <div style="background:#E24B4A;padding:20px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px">
+      <i class="ti ti-alert-triangle" style="color:#fff;font-size:24px" aria-hidden="true"></i>
+      <div style="text-align:left">
+        <div style="font-size:18px;font-weight:500;color:#fff">CrisisLineQ</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.8)">Multi-issue emergency system</div>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.9);font-size:13px;margin-top:14px;line-height:1.6">Easy, organised reporting to track emergency<br>situations and keep communities safe.</p>
+  </div>
+  <div class="hero">
+    <h1>Who are you?</h1>
+    <p>Select your role to continue</p>
+    <div class="role-grid">
+      <div class="role-card" onclick="goUser()">
+        <i class="ti ti-user-circle" aria-hidden="true"></i>
+        <h2>User</h2>
+        <p>Submit &amp; manage reports</p>
+      </div>
+      <div class="role-card" onclick="goAdmin()">
+        <i class="ti ti-shield-check" aria-hidden="true"></i>
+        <h2>Admin</h2>
+        <p>Process &amp; oversee queue</p>
+      </div>
+    </div>
+    <div style="margin-top:24px;font-size:11px;color:var(--color-text-tertiary)">TEL: (04) 281 5161 · www.crisislineq.com.my</div>
+  </div>
+</div>
+
+<!-- ADMIN PASSWORD -->
+<div class="screen" id="s-pwd">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">CrisisLineQ</div><div class="logo-sub">Admin access</div></div></div>
+    <button class="back-btn" onclick="show('s-welcome')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="pwd-screen">
+    <div class="pwd-icon"><i class="ti ti-lock" aria-hidden="true"></i></div>
+    <h2>Admin login</h2>
+    <p>Enter the admin password to continue</p>
+    <div class="pwd-input-wrap">
+      <input type="password" id="pwd-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkPwd()">
+      <button class="pwd-toggle" onclick="togglePwd()" aria-label="Toggle password visibility"><i class="ti ti-eye" id="pwd-eye" aria-hidden="true"></i></button>
+    </div>
+    <div id="pwd-err" style="font-size:12px;color:var(--color-text-danger);margin-bottom:10px;min-height:16px"></div>
+    <button class="btn-primary" style="max-width:280px;margin:0 auto" onclick="checkPwd()">Login</button>
+  </div>
+</div>
+
+<!-- USER MENU -->
+<div class="screen" id="s-user">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">CrisisLineQ</div><div class="logo-sub">User portal</div></div></div>
+    <button class="back-btn" onclick="show('s-welcome')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item" onclick="show('s-add')">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>Add new report</h3><p>Submit a new emergency report</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+    <div class="menu-item" onclick="show('s-update')">
+      <i class="ti ti-edit" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>Update report</h3><p>Modify an existing report</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+    <div class="menu-item" onclick="show('s-remove')">
+      <i class="ti ti-trash" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>Remove report</h3><p>Delete a report by ID</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+    <div class="menu-item" onclick="showDisplay()">
+      <i class="ti ti-list" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>Display reports</h3><p>Browse &amp; sort all reports</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+    <div class="menu-item" onclick="show('s-search')">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>Search reports</h3><p>Find reports by any field</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+  </div>
+</div>
+
+<!-- ADD REPORT -->
+<div class="screen" id="s-add">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Add report</div><div class="logo-sub">New emergency</div></div></div>
+    <button class="back-btn" onclick="show('s-user')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div id="add-flash"></div>
+  <div class="form-body">
+    <div class="form-row">
+      <div class="form-group"><label>Postcode</label><input id="a-postcode" placeholder="e.g. 40000"></div>
+      <div class="form-group"><label>District</label><input id="a-district" placeholder="e.g. Shah Alam"></div>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="a-cat">
+        <option value="1">1 — Water issue</option>
+        <option value="2">2 — Electricity issue</option>
+        <option value="3">3 — Natural disaster</option>
+        <option value="4">4 — Health disease</option>
+        <option value="5">5 — Others</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Description</label><input id="a-desc" placeholder="e.g. pipe burst, flood, virus outbreak"></div>
+    <div class="form-group"><label>Address</label><textarea id="a-addr" placeholder="e.g. Universiti Teknologi Mara Kuala Terengganu"></textarea></div>
+    <button class="btn-primary" onclick="submitAdd()"><i class="ti ti-send" aria-hidden="true"></i> Submit report</button>
+    <button class="btn-secondary" onclick="show('s-user')">Cancel</button>
+  </div>
+</div>
+
+<!-- UPDATE REPORT -->
+<div class="screen" id="s-update">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Update report</div><div class="logo-sub">Edit existing</div></div></div>
+    <button class="back-btn" onclick="show('s-user')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div id="upd-flash"></div>
+  <div class="form-body">
+    <div class="form-group" style="display:flex;gap:8px">
+      <div style="flex:1"><label>Report ID</label><input id="upd-id" placeholder="e.g. R001"></div>
+      <div style="align-self:flex-end"><button class="btn-secondary" style="margin:0;padding:9px 14px;white-space:nowrap" onclick="loadUpdate()">Find</button></div>
+    </div>
+    <div id="upd-form" style="display:none">
+      <div class="form-group"><label>District</label><input id="upd-district"></div>
+      <div class="form-group"><label>Category</label>
+        <select id="upd-cat">
+          <option value="1">1 — Water issue</option>
+          <option value="2">2 — Electricity issue</option>
+          <option value="3">3 — Natural disaster</option>
+          <option value="4">4 — Health disease</option>
+          <option value="5">5 — Others</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Description</label><input id="upd-desc"></div>
+      <div class="form-group"><label>Address</label><textarea id="upd-addr"></textarea></div>
+      <button class="btn-primary" onclick="submitUpdate()">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- REMOVE REPORT -->
+<div class="screen" id="s-remove">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Remove report</div><div class="logo-sub">Delete record</div></div></div>
+    <button class="back-btn" onclick="show('s-user')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div id="rm-flash"></div>
+  <div class="form-body">
+    <div class="form-group" style="display:flex;gap:8px">
+      <div style="flex:1"><label>Report ID</label><input id="rm-id" placeholder="e.g. R001"></div>
+      <div style="align-self:flex-end"><button class="btn-secondary" style="margin:0;padding:9px 14px" onclick="loadRemove()">Find</button></div>
+    </div>
+    <div id="rm-preview"></div>
+  </div>
+</div>
+
+<!-- DISPLAY REPORTS -->
+<div class="screen" id="s-display">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">All reports</div><div class="logo-sub" id="disp-sub">20 records</div></div></div>
+    <button class="back-btn" onclick="show('s-user')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="filter-bar" id="sort-bar">
+    <button class="filter-btn active" onclick="sortBy('id',this)">ID</button>
+    <button class="filter-btn" onclick="sortBy('district',this)">District</button>
+    <button class="filter-btn" onclick="sortBy('category',this)">Category</button>
+    <button class="filter-btn" onclick="sortBy('postcode',this)">Postcode</button>
+    <button class="filter-btn" onclick="sortBy('status',this)">Status</button>
+  </div>
+  <div class="overflow-x"><table class="tbl" id="disp-table"></table></div>
+</div>
+
+<!-- SEARCH REPORTS -->
+<div class="screen" id="s-search">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Search reports</div><div class="logo-sub">Find records</div></div></div>
+    <button class="back-btn" onclick="show('s-user')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="search-bar">
+    <div class="search-wrap">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input id="srch-input" placeholder="Search by ID, district, postcode, address..." oninput="doSearch()">
+    </div>
+  </div>
+  <div class="filter-bar" id="srch-filter-bar">
+    <button class="filter-btn active" onclick="setSrchFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setSrchFilter('1',this)">Water</button>
+    <button class="filter-btn" onclick="setSrchFilter('2',this)">Electricity</button>
+    <button class="filter-btn" onclick="setSrchFilter('3',this)">Disaster</button>
+    <button class="filter-btn" onclick="setSrchFilter('4',this)">Health</button>
+  </div>
+  <div class="overflow-x"><table class="tbl" id="srch-table"></table></div>
+</div>
+
+<!-- ADMIN MENU -->
+<div class="screen" id="s-admin">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Admin console</div><div class="logo-sub">CrisisLineQ</div></div></div>
+    <button class="back-btn" onclick="show('s-welcome')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="stat-grid" id="admin-stats"></div>
+  <div class="menu-list">
+    <div class="menu-item" onclick="show('s-process')">
+      <i class="ti ti-player-play" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>Process pending reports</h3><p>Work through the queue one by one</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+    <div class="menu-item" onclick="showPending()">
+      <i class="ti ti-clock" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>View pending list</h3><p>All reports awaiting resolution</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+    <div class="menu-item" onclick="showCompleted()">
+      <i class="ti ti-circle-check" aria-hidden="true"></i>
+      <div class="menu-item-text"><h3>View completed list</h3><p>All resolved reports</p></div>
+      <i class="ti ti-chevron-right arrow" aria-hidden="true"></i>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS QUEUE -->
+<div class="screen" id="s-process">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Process queue</div><div class="logo-sub" id="proc-sub">0 pending</div></div></div>
+    <button class="back-btn" onclick="show('s-admin')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div id="proc-body"></div>
+</div>
+
+<!-- PENDING LIST -->
+<div class="screen" id="s-pending">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Pending reports</div><div class="logo-sub" id="pend-sub"></div></div></div>
+    <button class="back-btn" onclick="show('s-admin')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="overflow-x"><table class="tbl" id="pend-table"></table></div>
+</div>
+
+<!-- COMPLETED LIST -->
+<div class="screen" id="s-completed">
+  <div class="topbar">
+    <div class="topbar-logo"><div class="logo-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="logo-text">Completed reports</div><div class="logo-sub" id="comp-sub"></div></div></div>
+    <button class="back-btn" onclick="show('s-admin')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+  </div>
+  <div class="overflow-x"><table class="tbl" id="comp-table"></table></div>
+</div>
+
+</div>
+
+<script>
+const RAW = `R001;40000;Shah Alam;1;Water contamination;p;UiTM Shah Alam
+R002;40330;Seri Kembangan;4;Dengue outbreak;c;Universiti Putra Malaysia
+R003;21080;Kuala Terengganu;3;Flood;p;UiTM Kuala Terengganu
+R004;15200;Kota Bharu;3;Flood;c;KPTM Kota Bharu
+R005;21210;Kuala Terengganu;4;Covid;c;Univerisiti Malaysia Terengganu
+R006;53100;Gombak;3;Landslide;p;Universiti Islam Antarabangsa Malaysia Gombak
+R007;88000;Kota Kinabalu;2;Power outage;c;UiTM Kota Kinabalu
+R008;11700;Georgetown;3;Haze;c;Universiti Sains Malaysia
+R009;86200;Kluang;1;Water outage;p;Kolej Universiti Yayasan Pelajaran Johor
+R010;18000;Jeli;3;Earthquake;c;Universiti Malaysia Kelantan
+R011;83700;Skudai;4;Influenza;c;Universiti Teknologi Malaysia Skudai
+R012;31350;Ipoh;3;Haze;c;Univerisiti Pendidikan Sultan Idris
+R013;26600;Pekan;1;Pipe burst;p;Universiti Malaysia Pahang Al-Sultan Abdullah
+R014;43300;Kajang;1;Water supply disruption;p;Universiti Kebangsaan Malaysia
+R015;81000;Batu Pahat;2;Power outage;c;Universiti Tun Hussein Onn Malaysia
+R016;25050;Kuantan;3;Flash flood;p;Universiti Malaysia Pahang
+R017;32000;Seri Iskandar;1;Pipe burst;c;Universiti Teknologi Petronas
+R018;93250;Kuching;2;Transformer malfunction;p;Universiti Malaysia Sarawak
+R019;14000;Bukit Mertajam;3;Landslide;c;Universiti Sains Malaysia
+R020;96100;Kota Samarahan;4;HFMD;p;UiTM Sarawak`;
+
+let reports = RAW.trim().split('\n').map(line=>{
+  const d=line.split(';');
+  return{id:d[0].trim(),postcode:d[1].trim(),district:d[2].trim(),category:parseInt(d[3].trim()),desc:d[4].trim(),status:d[5].trim().toLowerCase(),address:d[6].trim()};
+});
+
+const catName={1:'Water',2:'Electricity',3:'Disaster',4:'Health',5:'Others'};
+const catClass={1:'cat-1',2:'cat-2',3:'cat-3',4:'cat-4',5:'cat-5'};
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function goUser(){show('s-user');}
+function goAdmin(){show('s-pwd');document.getElementById('pwd-input').value='';document.getElementById('pwd-err').textContent='';}
+
+function togglePwd(){const i=document.getElementById('pwd-input');const e=document.getElementById('pwd-eye');i.type=i.type==='password'?'text':'password';e.className=i.type==='password'?'ti ti-eye':'ti ti-eye-off';}
+
+function checkPwd(){
+  const v=document.getElementById('pwd-input').value;
+  if(v==='admin123'){show('s-admin');renderAdminStats();}
+  else{document.getElementById('pwd-err').textContent='Incorrect password. Try again.';}
+}
+
+function renderAdminStats(){
+  const p=reports.filter(r=>r.status==='p');
+  const c=reports.filter(r=>r.status==='c');
+  const cats=[1,2,3,4,5];
+  let html='';
+  html+=`<div class="stat-card"><div class="stat-label">Total reports</div><div class="stat-val">${reports.length}</div></div>`;
+  html+=`<div class="stat-card"><div class="stat-label">Pending</div><div class="stat-val" style="color:#854F0B">${p.length}</div></div>`;
+  html+=`<div class="stat-card"><div class="stat-label">Completed</div><div class="stat-val" style="color:#3B6D11">${c.length}</div></div>`;
+  document.getElementById('admin-stats').innerHTML=html;
+}
+
+function renderTable(tbId, data){
+  const t=document.getElementById(tbId);
+  if(!data.length){t.innerHTML='<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--color-text-secondary)"><i class="ti ti-inbox" style="font-size:28px;display:block;margin-bottom:8px" aria-hidden="true"></i>No records found</td></tr>';return;}
+  let h=`<thead><tr><th>ID</th><th>Postcode</th><th>District</th><th>Category</th><th>Description</th><th>Status</th><th>Address</th></tr></thead><tbody>`;
+  data.forEach(r=>{
+    h+=`<tr><td><strong>${r.id}</strong></td><td>${r.postcode}</td><td>${r.district}</td>
+    <td><span class="cat-pill ${catClass[r.category]||'cat-5'}">${catName[r.category]||'Others'}</span></td>
+    <td>${r.desc}</td>
+    <td><span class="${r.status==='p'?'status-p':'status-c'}">${r.status==='p'?'Pending':'Completed'}</span></td>
+    <td style="font-size:11px">${r.address}</td></tr>`;
+  });
+  t.innerHTML=h+'</tbody>';
+}
+
+let currentSort='id';
+function sortBy(field,btn){
+  currentSort=field;
+  document.querySelectorAll('#sort-bar .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const sorted=[...reports].sort((a,b)=>{
+    if(field==='id')return a.id.localeCompare(b.id);
+    if(field==='district')return a.district.localeCompare(b.district);
+    if(field==='category')return a.category-b.category;
+    if(field==='postcode')return a.postcode.localeCompare(b.postcode);
+    if(field==='status')return a.status.localeCompare(b.status);
+    return 0;
+  });
+  renderTable('disp-table',sorted);
+}
+
+function showDisplay(){
+  show('s-display');
+  document.getElementById('disp-sub').textContent=reports.length+' records';
+  sortBy('id',document.querySelector('#sort-bar .filter-btn'));
+}
+
+let srchFilter='all';
+function setSrchFilter(f,btn){
+  srchFilter=f;
+  document.querySelectorAll('#srch-filter-bar .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  doSearch();
+}
+
+function doSearch(){
+  const q=document.getElementById('srch-input').value.toLowerCase();
+  let res=reports.filter(r=>{
+    const match=!q||r.id.toLowerCase().includes(q)||r.district.toLowerCase().includes(q)||r.postcode.includes(q)||r.address.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q);
+    const catMatch=srchFilter==='all'||r.category===parseInt(srchFilter);
+    return match&&catMatch;
+  });
+  renderTable('srch-table',res);
+}
+
+function showPending(){
+  show('s-pending');
+  const p=reports.filter(r=>r.status==='p');
+  document.getElementById('pend-sub').textContent=p.length+' pending';
+  renderTable('pend-table',p);
+}
+
+function showCompleted(){
+  show('s-completed');
+  const c=reports.filter(r=>r.status==='c');
+  document.getElementById('comp-sub').textContent=c.length+' completed';
+  renderTable('comp-table',c);
+}
+
+function submitAdd(){
+  const postcode=document.getElementById('a-postcode').value.trim();
+  const district=document.getElementById('a-district').value.trim();
+  const cat=parseInt(document.getElementById('a-cat').value);
+  const desc=document.getElementById('a-desc').value.trim();
+  const addr=document.getElementById('a-addr').value.trim();
+  if(!postcode||!district||!desc||!addr){
+    document.getElementById('add-flash').innerHTML=`<div class="alert alert-error"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Please fill in all fields.</span></div>`;return;
+  }
+  const newId='R'+String(reports.length+1).padStart(3,'0');
+  reports.push({id:newId,postcode,district,category:cat,desc,status:'p',address:addr});
+  document.getElementById('add-flash').innerHTML=`<div class="alert alert-success"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Report <strong>${newId}</strong> added successfully!</span></div>`;
+  ['a-postcode','a-district','a-desc','a-addr'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('a-cat').selectedIndex=0;
+}
+
+function loadUpdate(){
+  const id=document.getElementById('upd-id').value.trim().toUpperCase();
+  const r=reports.find(x=>x.id.toUpperCase()===id);
+  const f=document.getElementById('upd-form');
+  const fl=document.getElementById('upd-flash');
+  if(!r){fl.innerHTML=`<div class="alert alert-error"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Report ID not found.</span></div>`;f.style.display='none';return;}
+  fl.innerHTML='';
+  document.getElementById('upd-district').value=r.district;
+  document.getElementById('upd-cat').value=r.category;
+  document.getElementById('upd-desc').value=r.desc;
+  document.getElementById('upd-addr').value=r.address;
+  f.style.display='block';
+}
+
+function submitUpdate(){
+  const id=document.getElementById('upd-id').value.trim().toUpperCase();
+  const idx=reports.findIndex(x=>x.id.toUpperCase()===id);
+  if(idx<0)return;
+  reports[idx].district=document.getElementById('upd-district').value;
+  reports[idx].category=parseInt(document.getElementById('upd-cat').value);
+  reports[idx].desc=document.getElementById('upd-desc').value;
+  reports[idx].address=document.getElementById('upd-addr').value;
+  document.getElementById('upd-flash').innerHTML=`<div class="alert alert-success"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Report <strong>${id}</strong> updated successfully!</span></div>`;
+  document.getElementById('upd-form').style.display='none';
+  document.getElementById('upd-id').value='';
+}
+
+function loadRemove(){
+  const id=document.getElementById('rm-id').value.trim().toUpperCase();
+  const r=reports.find(x=>x.id.toUpperCase()===id);
+  const pre=document.getElementById('rm-preview');
+  const fl=document.getElementById('rm-flash');
+  if(!r){fl.innerHTML=`<div class="alert alert-error"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Report ID not found.</span></div>`;pre.innerHTML='';return;}
+  fl.innerHTML='';
+  pre.innerHTML=`<div class="process-card" style="margin:12px 0">
+    <div class="process-card-head"><i class="ti ti-file-description" aria-hidden="true"></i><span>${r.id}</span></div>
+    <div class="process-card-body">
+      <div class="process-row"><span class="label">District</span><span class="val">${r.district}</span></div>
+      <div class="process-row"><span class="label">Description</span><span class="val">${r.desc}</span></div>
+      <div class="process-row"><span class="label">Status</span><span class="val"><span class="${r.status==='p'?'status-p':'status-c'}">${r.status==='p'?'Pending':'Completed'}</span></span></div>
+    </div>
+    <div class="process-actions">
+      <button class="btn-skip" style="background:#FCEBEB;color:#A32D2D;border-color:#F09595" onclick="confirmRemove('${r.id}')"><i class="ti ti-trash" aria-hidden="true"></i> Confirm remove</button>
+      <button class="btn-skip" onclick="document.getElementById('rm-preview').innerHTML='';document.getElementById('rm-id').value=''">Cancel</button>
+    </div>
+  </div>`;
+}
+
+function confirmRemove(id){
+  const idx=reports.findIndex(r=>r.id===id);
+  if(idx<0)return;
+  reports.splice(idx,1);
+  document.getElementById('rm-preview').innerHTML='';
+  document.getElementById('rm-id').value='';
+  document.getElementById('rm-flash').innerHTML=`<div class="alert alert-success"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Report <strong>${id}</strong> removed.</span></div>`;
+}
+
+let procIdx=0;
+function renderProcess(){
+  const p=reports.filter(r=>r.status==='p');
+  document.getElementById('proc-sub').textContent=p.length+' pending';
+  const body=document.getElementById('proc-body');
+  if(!p.length){body.innerHTML=`<div class="empty"><i class="ti ti-inbox" aria-hidden="true"></i>No pending reports in queue.</div>`;return;}
+  const r=p[0];
+  body.innerHTML=`<div class="process-card">
+    <div class="process-card-head"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Next in queue — ${r.id}</span></div>
+    <div class="process-card-body">
+      <div class="process-row"><span class="label">Postcode</span><span class="val">${r.postcode}</span></div>
+      <div class="process-row"><span class="label">District</span><span class="val">${r.district}</span></div>
+      <div class="process-row"><span class="label">Category</span><span class="val"><span class="cat-pill ${catClass[r.category]||'cat-5'}">${catName[r.category]||'Others'}</span></span></div>
+      <div class="process-row"><span class="label">Description</span><span class="val">${r.desc}</span></div>
+      <div class="process-row"><span class="label">Address</span><span class="val">${r.address}</span></div>
+    </div>
+    <div class="process-actions">
+      <button class="btn-approve" onclick="approveReport('${r.id}')"><i class="ti ti-check" aria-hidden="true"></i> Mark completed</button>
+      <button class="btn-skip" onclick="skipReport('${r.id}')">Skip</button>
+    </div>
+  </div>
+  <div id="proc-flash"></div>`;
+}
+
+function approveReport(id){
+  const r=reports.find(x=>x.id===id);
+  if(r){r.status='c';}
+  document.getElementById('proc-flash').innerHTML=`<div class="alert alert-success" style="margin:12px 16px"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Report <strong>${id}</strong> marked as completed.</span></div>`;
+  renderAdminStats();
+  setTimeout(renderProcess,900);
+}
+
+function skipReport(id){
+  const idx=reports.findIndex(r=>r.id===id&&r.status==='p');
+  if(idx>=0){const r=reports.splice(idx,1)[0];reports.push(r);}
+  renderProcess();
+}
+
+document.getElementById('s-process').addEventListener('click',()=>{});
+const procScreen=document.getElementById('s-process');
+const origShow=show;
+window.show=function(id){
+  origShow(id);
+  if(id==='s-process')renderProcess();
+  if(id==='s-search')doSearch();
+};
+
+doSearch();
+</script>
+
+</div>
+</body>
+</html>

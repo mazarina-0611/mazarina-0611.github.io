@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  document.documentElement.classList.add('js');
+  try{ const t = localStorage.getItem('theme'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazarina Fitriyah Binti Idris — Computer Science Portfolio</title>
+<meta name="description" content="Portfolio of Mazarina Fitriyah Binti Idris — Computer Science undergraduate (UiTM). Selected work across web development, data structures, and cybersecurity.">
+<meta name="author" content="Mazarina Fitriyah Binti Idris">
+<meta name="theme-color" content="#F1EBDF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Link previews (LinkedIn, WhatsApp, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mazarina-0611.github.io/">
+<link rel="canonical" href="https://mazarina-0611.github.io/">
+<meta property="og:title" content="Mazarina Fitriyah Idris — Computer Science Portfolio">
+<meta property="og:description" content="CS undergraduate at UiTM (CGPA 3.94). Web development, data structures and applied cybersecurity.">
+<meta property="og:image" content="https://mazarina-0611.github.io/assets/img/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1EBDF; --paper-2:#EAE3D4; --card:#FBF8F1; --card-2:#F6F1E7;
+    --ink:#1B1A15; --ink-soft:#3C392F; --muted:#857F6E; --faint:#A8A092;
+    --line:#DCD3C1; --card-line:#E5DDCC;
+    --ember:#CC3F1F; --ember-deep:#A8301400; --ember-deep:#A83014; --ember-tint:#F0D9CF;
+    --petrol:#16463D; --petrol-2:#0E332C;
+    --char:#1A1B1F; --char-2:#24262C; --char-line:#33353C; --char-text:#E7E3D8; --char-mut:#9B9D96;
+    --r:16px; --r-sm:10px;
+    --shadow:0 1px 2px rgba(40,30,12,.06), 0 8px 24px rgba(40,30,12,.07), 0 28px 60px rgba(40,30,12,.06);
+    --shadow-lift:0 2px 6px rgba(40,30,12,.08), 0 18px 40px rgba(40,30,12,.12), 0 44px 90px rgba(40,30,12,.10);
+    --maxw:1180px;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Hanken Grotesk",-apple-system,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --nav-bg:rgba(241,235,223,.82); --foot-bg:#1B1A15; --grain:.05;
+    color-scheme:light;
+  }
+  /* ---------- dark theme ---------- */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#15140F; --paper-2:#1C1B16; --card:#1E1D18; --card-2:#25241E;
+      --ink:#F2EDE2; --ink-soft:#CFC9BB; --muted:#9A9384; --faint:#5F5A4F;
+      --line:#34312A; --card-line:#38352D;
+      --ember:#E8603F; --ember-deep:#C94A2C; --ember-tint:#3A2219;
+      --petrol:#5DB4A0; --petrol-2:#24695B;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      --shadow-lift:0 2px 6px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.4);
+      --nav-bg:rgba(21,20,15,.82); --foot-bg:#0C0B08; --grain:.03;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15140F; --paper-2:#1C1B16; --card:#1E1D18; --card-2:#25241E;
+    --ink:#F2EDE2; --ink-soft:#CFC9BB; --muted:#9A9384; --faint:#5F5A4F;
+    --line:#34312A; --card-line:#38352D;
+    --ember:#E8603F; --ember-deep:#C94A2C; --ember-tint:#3A2219;
+    --petrol:#5DB4A0; --petrol-2:#24695B;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --shadow-lift:0 2px 6px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.4);
+    --nav-bg:rgba(21,20,15,.82); --foot-bg:#0C0B08; --grain:.03;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink-soft);
+    font-family:var(--sans); font-size:17px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* paper grain + warm depth */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1100px 700px at 92% -8%, rgba(204,63,31,.07), transparent 60%),
+      radial-gradient(900px 700px at 4% 8%, rgba(22,70,61,.06), transparent 60%);
+  }
+  .grain{
+    position:fixed; inset:-50%; z-index:1; pointer-events:none; opacity:var(--grain);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:2}
+  a{color:inherit; text-decoration:none}
+  img{display:block; max-width:100%}
+  ::selection{background:var(--ember); color:#fff}
+
+  /* ---------- top nav ---------- */
+  header.nav{position:sticky; top:0; z-index:50; transition:background .3s, box-shadow .3s, border-color .3s;
+    border-bottom:1px solid transparent}
+  header.nav.scrolled{background:var(--nav-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .nav__in{display:flex; align-items:center; justify-content:space-between; height:68px}
+  .mono{font-family:var(--mono); font-weight:500; letter-spacing:.06em}
+  .monogram{font-family:var(--serif); font-weight:600; font-size:1.32rem; letter-spacing:-.01em; color:var(--ink)}
+  .monogram .dot{color:var(--ember)}
+  nav.links{display:flex; align-items:center; gap:30px}
+  nav.links a.lk{font-family:var(--mono); font-size:.74rem; letter-spacing:.13em; text-transform:uppercase; color:var(--muted);
+    position:relative; padding:4px 0; transition:color .2s}
+  nav.links a.lk::after{content:""; position:absolute; left:0; bottom:-1px; height:1.5px; width:0; background:var(--ember); transition:width .28s ease}
+  nav.links a.lk:hover{color:var(--ink)} nav.links a.lk:hover::after{width:100%}
+  .cta{font-family:var(--mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--paper); background:var(--ink); padding:9px 16px; border-radius:999px; transition:background .25s, transform .25s, color .25s; white-space:nowrap}
+  .cta:hover{background:var(--ember); color:#fff; transform:translateY(-1px)}
+  nav.links a.lk.active{color:var(--ink)} nav.links a.lk.active::after{width:100%}
+
+  /* icon buttons (theme toggle, menu) */
+  .icon-btn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink);
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .2s, background .2s}
+  .icon-btn:hover{border-color:var(--ember); background:var(--card-2)}
+  .icon-btn svg{width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .icon-btn .i-sun{display:none}
+  :root[data-theme="dark"] .icon-btn .i-sun{display:block} :root[data-theme="dark"] .icon-btn .i-moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .icon-btn .i-sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .i-moon{display:none}
+  }
+  .menu-btn{display:none}
+
+  /* mobile menu */
+  .mnav{display:none; position:absolute; left:16px; right:16px; top:64px; background:var(--card); border:1px solid var(--card-line);
+    border-radius:var(--r); box-shadow:var(--shadow-lift); padding:8px; flex-direction:column}
+  .mnav.open{display:flex}
+  .mnav a{font-family:var(--mono); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink);
+    padding:14px 16px; border-radius:10px}
+  .mnav a:hover{background:var(--card-2); color:var(--ember)}
+  @media(max-width:720px){
+    nav.links a.lk{display:none}
+    nav.links{gap:10px}
+    .menu-btn{display:inline-flex}
+    .cta{display:none}
+  }
+
+  /* reading progress */
+  .progress{position:fixed; top:0; left:0; height:2px; width:100%; background:var(--ember); transform-origin:0 50%; transform:scaleX(0); z-index:60; pointer-events:none}
+
+  /* live demo button */
+  .demo-btn{display:inline-flex; align-items:center; gap:10px; margin:0 0 28px; padding:12px 20px; border-radius:999px;
+    background:var(--ember); color:#fff; font-family:var(--mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    box-shadow:var(--shadow); transition:transform .25s, background .25s}
+  .demo-btn:hover{transform:translateY(-2px); background:var(--ember-deep)}
+  .demo-btn svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2}
+  .demo-hint{font-family:var(--mono); font-size:.72rem; color:var(--muted); margin:-16px 0 26px}
+  .demo-hint code{color:var(--ink); background:var(--card-2); border:1px solid var(--card-line); border-radius:5px; padding:1px 6px}
+
+  /* lightbox */
+  .frame .shot{cursor:zoom-in}
+  dialog.lb{border:none; padding:0; background:transparent; max-width:96vw; max-height:94vh; margin:auto; overflow:visible}
+  dialog.lb::backdrop{background:rgba(10,9,6,.88); backdrop-filter:blur(4px)}
+  .lb img{max-width:96vw; max-height:82vh; width:auto; height:auto; border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.5); background:#fff; margin:0 auto}
+  .lb p{font-family:var(--mono); font-size:.8rem; color:#E7E3D8; text-align:center; margin-top:14px; max-width:70ch; margin-left:auto; margin-right:auto; padding:0 12px}
+  .lb button{position:fixed; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.4);
+    color:#fff; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .lb button:hover{background:rgba(255,255,255,.12)}
+  .lb .lb-x{top:16px; right:16px} .lb .lb-prev{left:16px; top:50%; transform:translateY(-50%)} .lb .lb-next{right:16px; top:50%; transform:translateY(-50%)}
+  @media(max-width:600px){ .lb .lb-prev,.lb .lb-next{top:auto; bottom:16px; transform:none} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(56px,12vh,128px) 0 clamp(48px,8vh,86px); position:relative}
+  .ledger{position:absolute; top:0; bottom:0; left:calc(28px + 0px); width:1px; background:var(--line); opacity:.0}
+  .kicker{font-family:var(--mono); font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ember); display:flex; align-items:center; gap:10px}
+  .kicker::before{content:""; width:26px; height:1.5px; background:var(--ember); display:inline-block}
+  .hero h1{font-family:var(--serif); font-weight:500; color:var(--ink);
+    font-size:clamp(2.7rem,8.4vw,6.6rem); line-height:.97; letter-spacing:-.025em; margin:22px 0 0;
+    font-optical-sizing:auto}
+  .hero h1 em{font-style:italic; color:var(--ember); font-weight:500}
+  .hero .lede{font-family:var(--serif); font-weight:400; font-size:clamp(1.18rem,2.5vw,1.7rem); line-height:1.45;
+    color:var(--ink-soft); max-width:30ch; margin:30px 0 0; font-style:italic}
+  .hero .sub{margin-top:22px; max-width:60ch; color:var(--ink-soft); font-size:1.04rem}
+  .hero .sub b{color:var(--ink); font-weight:700}
+  .meta-row{display:flex; flex-wrap:wrap; gap:12px 14px; align-items:center; margin-top:30px}
+  .chip{font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; padding:8px 13px; border-radius:999px;
+    border:1px solid var(--line); color:var(--ink-soft); background:var(--card-2); display:inline-flex; align-items:center; gap:8px}
+  .chip.live{border-color:var(--petrol); color:var(--petrol); background:rgba(22,70,61,.06)}
+  .chip .pulse{width:8px; height:8px; border-radius:50%; background:var(--petrol); position:relative}
+  .chip .pulse::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--petrol); opacity:.5; animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+  .contact-row{display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:30px}
+  .clink{font-family:var(--mono); font-size:.82rem; letter-spacing:.02em; color:var(--ink); display:inline-flex; align-items:center; gap:9px; padding:3px 0; position:relative}
+  .clink svg{width:14px; height:14px; stroke:var(--ember); fill:none; stroke-width:1.7}
+  .clink span.u{position:relative}
+  .clink span.u::after{content:""; position:absolute; left:0; bottom:-2px; height:1.5px; width:0; background:var(--ember); transition:width .26s}
+  .clink:hover span.u::after{width:100%}
+  .clink .muted{color:var(--muted)}
+
+  /* hero index panel (right column on wide screens) */
+  .hero__grid{display:grid; grid-template-columns:1fr; gap:0}
+  .hero__index{display:none}
+  @media(min-width:1000px){
+    .hero__grid{grid-template-columns:1.5fr .9fr; gap:clamp(40px,5vw,72px); align-items:end}
+    .hero__index{display:block; padding-bottom:8px}
+  }
+  .ix-h{font-family:var(--mono); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ember); margin:0 0 4px}
+  .ix{display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:8px 16px; padding:17px 2px 17px 0; border-top:1px solid var(--line); text-decoration:none; transition:padding-left .3s ease}
+  .ix:last-of-type{border-bottom:1px solid var(--line)}
+  .ix:hover{padding-left:8px}
+  .ix-no{font-family:var(--mono); font-size:.78rem; color:var(--muted); letter-spacing:.04em}
+  .ix-t{display:block; font-family:var(--serif); font-size:1.16rem; color:var(--ink); line-height:1.12; letter-spacing:-.01em}
+  .ix-s{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; color:var(--ink-soft); text-transform:uppercase; margin-top:5px}
+  .ix-ar{width:15px; height:15px; stroke:var(--ember); fill:none; stroke-width:1.8; align-self:center; transition:transform .3s ease}
+  .ix:hover .ix-ar{transform:translate(3px,-3px)}
+  .ix:hover .ix-t{color:var(--ember)}
+
+
+  /* ---------- hero photo ---------- */
+  .hero__photo{
+    margin-bottom:0;
+  }
+  .hero__photo img{
+    width:100%; max-width:320px;
+    border-radius:var(--r);
+    aspect-ratio:3/4; object-fit:cover; object-position:center top;
+    box-shadow:var(--shadow-lift);
+    border:1px solid var(--line);
+  }
+  @media(max-width:999px){ .hero__photo{ display:none } }
+
+  /* ---------- section scaffolding ---------- */
+  section.block{padding:clamp(56px,9vh,104px) 0; position:relative}
+  .rule{height:1px; background:var(--line); position:relative; max-width:var(--maxw); margin:0 auto}
+  .rule::before{content:""; position:absolute; left:28px; top:-3px; width:7px; height:7px; background:var(--ember); transform:rotate(45deg)}
+  .sec-head{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-bottom:8px}
+  .sec-no{font-family:var(--mono); font-size:.8rem; letter-spacing:.18em; color:var(--ember)}
+  h2.sec-title{font-family:var(--serif); font-weight:500; color:var(--ink); font-size:clamp(1.9rem,4.4vw,3rem); line-height:1.04; letter-spacing:-.02em}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(28px,5vw,72px); align-items:start; margin-top:34px}
+  .about-grid p{margin-bottom:18px; max-width:54ch}
+  .about-grid p.big{font-family:var(--serif); font-size:1.34rem; line-height:1.5; color:var(--ink); font-weight:400}
+  .about-grid p b{color:var(--ink); font-weight:700}
+  .spec{background:var(--card); border:1px solid var(--card-line); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden}
+  .spec .sp-row{display:grid; grid-template-columns:104px 1fr; gap:16px; padding:16px 20px; border-bottom:1px solid var(--card-line)}
+  .spec .sp-row:last-child{border-bottom:none}
+  .sp-k{font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ember); padding-top:3px}
+  .sp-v{color:var(--ink); font-size:.96rem; line-height:1.62}
+  .sp-v .tg{display:inline-block; font-family:var(--mono); font-size:.74rem; color:var(--ink-soft); background:var(--card-2);
+    border:1px solid var(--card-line); border-radius:7px; padding:3px 8px; margin:3px 5px 3px 0}
+  .sp-v small{display:block; color:var(--muted); font-size:.82rem; margin-top:2px}
+  @media(max-width:820px){ .about-grid{grid-template-columns:1fr} }
+
+  /* ---------- project ---------- */
+  .proj{display:grid; grid-template-columns:300px 1fr; gap:clamp(26px,4vw,64px); align-items:start; margin-top:34px}
+  .proj__rail{position:sticky; top:96px}
+  .proj__num{font-family:var(--serif); font-weight:500; font-size:clamp(3.6rem,8vw,6.4rem); line-height:.8;
+    color:transparent; -webkit-text-stroke:1.4px var(--faint); letter-spacing:-.03em; margin-bottom:26px}
+  dl.meta{border-top:1px solid var(--line)}
+  dl.meta .mrow{display:flex; flex-direction:column; gap:2px; padding:13px 0; border-bottom:1px solid var(--line)}
+  dl.meta dt{font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  dl.meta dd{color:var(--ink); font-size:.92rem; font-weight:500}
+  dl.meta dd .stack{font-family:var(--mono); font-size:.78rem; color:var(--ink-soft); font-weight:400; line-height:1.7}
+  .badge{font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; vertical-align:middle;
+    background:var(--ember); color:#fff; border-radius:6px; padding:4px 8px; margin-left:12px; position:relative; top:-6px}
+  .badge.calm{background:var(--petrol-2)}
+  h3.proj__title{font-family:var(--serif); font-weight:500; color:var(--ink); font-size:clamp(1.8rem,3.8vw,2.7rem); line-height:1.05; letter-spacing:-.02em; margin-bottom:4px}
+  .proj__tag{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ember); margin-bottom:18px}
+  .lead{font-size:1.07rem; color:var(--ink-soft); max-width:64ch; margin-bottom:14px}
+  .lead.first::first-letter{}
+  .note{border-left:2px solid var(--petrol); background:rgba(22,70,61,.045); padding:13px 18px; border-radius:0 10px 10px 0;
+    font-size:.94rem; color:var(--ink-soft); max-width:64ch; margin:6px 0 22px}
+  .note b{color:var(--petrol)}
+  ul.highlights{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:9px 26px; margin:20px 0 30px; max-width:760px}
+  ul.highlights li{position:relative; padding-left:24px; font-size:.95rem; color:var(--ink-soft); line-height:1.5}
+  ul.highlights li::before{content:"+"; position:absolute; left:0; top:0; font-family:var(--mono); color:var(--ember); font-weight:700}
+  @media(max-width:560px){ ul.highlights{grid-template-columns:1fr} }
+  @media(max-width:860px){
+    .proj{grid-template-columns:1fr}
+    .proj__rail{position:static; display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; margin-bottom:6px}
+    .proj__num{margin-bottom:0}
+    dl.meta{display:grid; grid-template-columns:repeat(2,1fr); gap:0 22px; border-top:none}
+  }
+
+  /* ---------- frames / galleries ---------- */
+  .gallery{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .gallery.one{grid-template-columns:1fr}
+  .span2{grid-column:1 / -1}
+  @media(max-width:680px){ .gallery{grid-template-columns:1fr} }
+  figure.frame{background:var(--card); border:1px solid var(--card-line); border-radius:var(--r);
+    box-shadow:var(--shadow); overflow:hidden; transition:transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s}
+  figure.frame:hover{transform:translateY(-6px); box-shadow:var(--shadow-lift)}
+  .fbar{display:flex; align-items:center; gap:10px; padding:11px 14px; border-bottom:1px solid var(--card-line); background:var(--card-2)}
+  .dots{display:flex; gap:6px}
+  .dots i{width:10px; height:10px; border-radius:50%; display:block; background:#D9CFBC}
+  .dots i:nth-child(1){background:#E0775F} .dots i:nth-child(2){background:#E3B85C} .dots i:nth-child(3){background:#86B89B}
+  .url{flex:1; text-align:center; font-family:var(--mono); font-size:.72rem; color:var(--muted);
+    background:var(--paper); border:1px solid var(--card-line); border-radius:7px; padding:4px 10px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .ftitle{flex:1; font-family:var(--mono); font-size:.74rem; letter-spacing:.04em; color:var(--ink-soft)}
+  .frame .shot{display:block; width:100%; background:#fff}
+  figcaption{font-family:var(--mono); font-size:.76rem; line-height:1.55; color:var(--muted); padding:12px 16px 15px; letter-spacing:.01em}
+  figcaption b{color:var(--ink-soft); font-weight:500}
+
+  /* dark "lab" frame for security work */
+  figure.frame.lab{background:var(--char); border-color:var(--char-line)}
+  .frame.lab .fbar{background:var(--char-2); border-bottom:1px solid var(--char-line)}
+  .frame.lab .dots i{background:#3a3c43} .frame.lab .dots i:nth-child(1){background:var(--ember)}
+  .frame.lab .ftitle{color:var(--char-text)}
+  .frame.lab .ftitle .ph{color:var(--ember)}
+  .frame.lab .shot{background:#0f1013}
+  .frame.lab figcaption{color:var(--char-mut)} .frame.lab figcaption b{color:var(--char-text)}
+  .frame.lab .shot.pad{padding:14px}
+
+  /* cyber kill-chain layout */
+  .chain{display:grid; grid-template-columns:0.84fr 1.16fr; gap:30px; align-items:start; margin-top:26px}
+  .chain__lure{position:sticky; top:96px}
+  .lure-cap{font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ember); margin:0 0 12px}
+  .steps{display:flex; flex-direction:column; gap:22px}
+  .stepno{font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; color:var(--muted); margin-bottom:9px; display:flex; align-items:center; gap:10px}
+  .stepno b{color:var(--ember); font-weight:700} .stepno .ln{flex:1; height:1px; background:var(--line)}
+  @media(max-width:860px){ .chain{grid-template-columns:1fr} .chain__lure{position:static; max-width:420px; margin:0 auto} }
+
+  /* reveal (hidden state gated behind .js so content is fully visible without JavaScript) */
+  .reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1)}
+  .stagger > *{transition:opacity .7s ease, transform .7s ease; transition-delay:calc(var(--i,0)*70ms)}
+  .js .reveal{opacity:0; transform:translateY(20px)}
+  .js .reveal.in{opacity:1; transform:none}
+  .js .stagger > *{opacity:0; transform:translateY(16px)}
+  .js .stagger.in > *{opacity:1; transform:none}
+
+  /* hero load animation (gated behind .js so content is fully visible without JavaScript) */
+  .js .anim{opacity:0; transform:translateY(18px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .anim.d1{animation-delay:.05s}.anim.d2{animation-delay:.18s}.anim.d3{animation-delay:.31s}
+  .anim.d4{animation-delay:.44s}.anim.d5{animation-delay:.57s}.anim.d6{animation-delay:.70s}
+  @keyframes rise{to{opacity:1; transform:none}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--foot-bg); color:var(--char-text); margin-top:30px; position:relative; z-index:2; overflow:hidden}
+  footer .fglow{position:absolute; right:-10%; top:-40%; width:60%; height:160%; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(204,63,31,.22), transparent 70%)}
+  .foot-in{padding:clamp(60px,11vh,120px) 0}
+  .foot-k{font-family:var(--mono); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:#E0775F}
+  footer h2{font-family:var(--serif); font-weight:500; font-size:clamp(2.4rem,7vw,5rem); line-height:1; letter-spacing:-.02em; color:#fff; margin:18px 0 10px}
+  .bigmail{font-family:var(--serif); font-style:italic; color:#fff; font-size:clamp(1.4rem,4vw,2.4rem); display:inline-block; position:relative}
+  .bigmail::after{content:""; position:absolute; left:0; bottom:2px; height:2px; width:100%; background:var(--ember); transform:scaleX(0); transform-origin:left; transition:transform .4s}
+  .bigmail:hover::after{transform:scaleX(1)}
+  .foot-links{display:flex; flex-wrap:wrap; gap:14px 30px; margin-top:36px; padding-top:26px; border-top:1px solid rgba(255,255,255,.13)}
+  .foot-links a, .foot-links span{font-family:var(--mono); font-size:.8rem; letter-spacing:.03em; color:var(--char-mut); display:inline-flex; align-items:center; gap:8px}
+  .foot-links a:hover{color:#fff}
+  .foot-links svg{width:14px; height:14px; stroke:#E0775F; fill:none; stroke-width:1.7}
+  .totop{margin-left:auto; color:#fff !important; border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:7px 14px; transition:background .25s, border-color .25s}
+  .totop:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.4)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+    .reveal,.stagger>*,.anim{opacity:1 !important; transform:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="monogram">MFI<span class="dot">.</span></a>
+    <nav class="links">
+      <a class="lk" href="#about" data-sec="about">About</a>
+      <a class="lk" href="#cartal" data-sec="cartal crisis">Work</a>
+      <a class="lk" href="#cyber" data-sec="cyber">Security</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="cta" href="mailto:mazarinafitriyah@gmail.com">Get in touch</a>
+    </nav>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#about">About</a>
+    <a href="#cartal">Car Rental System</a>
+    <a href="#crisis">CrisisLineQ</a>
+    <a href="#cyber">Security</a>
+    <a href="mailto:mazarinafitriyah@gmail.com">Get in touch →</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+   <div class="hero__grid">
+    <div class="hero__main">
+     <p class="kicker anim d1">Computer Science · Portfolio</p>
+     <h1 class="anim d2">Mazarina<br>Fitriyah <em>Idris.</em></h1>
+     <p class="lede anim d3">I build practical software across the full stack — from web apps and data structures to hands-on security.</p>
+     <p class="sub anim d4">Diploma in Computer Science at <b>UiTM Kuala Terengganu</b> · CGPA <b>3.94</b> · Dean's List (Semesters 1–3). Three selected projects below span web development, core data structures, and applied cybersecurity.</p>
+     <div class="meta-row anim d5">
+       <span class="chip live"><span class="pulse"></span>Currently interning · Data Solution Sdn. Bhd.</span>
+       <span class="chip">Sep 2026 → Feb 2027 · 24 weeks</span>
+     </div>
+     <div class="contact-row anim d6">
+       <a class="clink" href="mailto:mazarinafitriyah@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="u">mazarinafitriyah@gmail.com</span></a>
+       <a class="clink" href="https://www.linkedin.com/in/mazarina-fitriyah-idris" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4"/></svg><span class="u">linkedin.com/in/mazarina-fitriyah-idris</span></a>
+       <span class="clink"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="muted">Kepong, Selangor · Malaysia</span></span>
+     </div>
+    </div>
+    <aside class="hero__index anim d6" aria-label="Index of selected work">
+      <div class="hero__photo anim d5b">
+  <img src="assets/img/profile.jpg" alt="Mazarina Fitriyah Binti Idris" />
+</div>
+<p class="ix-h" style="margin-top:28px">Index — selected work</p>
+      <a class="ix" href="#cartal">
+        <span class="ix-no">01</span>
+        <span class="ix-body"><span class="ix-t">Car Rental Booking System</span><span class="ix-s">Web app · Java · Ongoing</span></span>
+        <svg class="ix-ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ix" href="#crisis">
+        <span class="ix-no">02</span>
+        <span class="ix-body"><span class="ix-t">Emergency Reporting &amp; Queue</span><span class="ix-s">Java · Data structures</span></span>
+        <svg class="ix-ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ix" href="#cyber">
+        <span class="ix-no">03</span>
+        <span class="ix-body"><span class="ix-t">Phishing Awareness Demo</span><span class="ix-s">Security · Kali Linux</span></span>
+        <svg class="ix-ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </aside>
+   </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="block reveal" id="about">
+    <div class="sec-head">
+      <span class="sec-no">00</span>
+      <h2 class="sec-title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="big">A computer science undergraduate who likes turning ideas into working software — and understanding how every layer fits together.</p>
+        <p>My interests sit at the intersection of <b>software &amp; web development</b>, <b>databases</b>, and <b>security</b>. I enjoy the full arc of a project: modelling the data, writing clean object-oriented code, designing an interface people can actually use, and then stress-testing it for the edge cases and threats most people overlook.</p>
+        <p>I learn best by building. The projects here were each an excuse to go deeper — implementing my own data structures instead of reaching for a library, wiring up real authentication and validation, or walking an attack end-to-end to understand how to defend against it. Outside of coursework I help run club logistics and events, and I've taken part in community and conservation initiatives.</p>
+        <p>I'm currently on my <b>24-week industrial training at Data Solution Sdn. Bhd.</b> (Sep 2026 – Feb 2027), contributing to real products and continuing to grow as an engineer.</p>
+      </div>
+      <aside class="spec" aria-label="Quick facts">
+        <div class="sp-row"><div class="sp-k">Focus</div><div class="sp-v">Software Development · Web Development · Database Management · Security</div></div>
+        <div class="sp-row"><div class="sp-k">Languages</div><div class="sp-v"><span class="tg">Java</span><span class="tg">C++</span><span class="tg">JavaScript</span><span class="tg">SQL</span></div></div>
+        <div class="sp-row"><div class="sp-k">Web</div><div class="sp-v"><span class="tg">HTML</span><span class="tg">CSS</span><span class="tg">JavaScript</span></div></div>
+        <div class="sp-row"><div class="sp-k">Concepts</div><div class="sp-v"><span class="tg">Data Structures</span><span class="tg">OOP</span><span class="tg">DBMS</span><span class="tg">Pen-testing (basic)</span><span class="tg">Linux</span></div></div>
+        <div class="sp-row"><div class="sp-k">Tools</div><div class="sp-v"><span class="tg">MySQL</span><span class="tg">VS Code</span><span class="tg">NetBeans / BlueJ</span><span class="tg">Kali Linux</span><span class="tg">Canva</span></div></div>
+        <div class="sp-row"><div class="sp-k">Education</div><div class="sp-v">Diploma in Computer Science — UiTM Kuala Terengganu <small>Sept 2024 – Present · CGPA 3.94 · Dean's List (Sem 1–3)</small>SPM 2023 — straight 9A's <small>SM Sains Tengku Abdullah (SEMESTA), Raub</small></div></div>
+        <div class="sp-row"><div class="sp-k">Beyond&nbsp;code</div><div class="sp-v">Exco Logistic, RELEX Club <small>2025 – Present</small>Game Committee — MC Fest 3.0 <small>2026</small>Volunteer — Largest Melaleuca Cajuputi tree-planting (Malaysia Book of Records) <small>2025</small></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ================= PROJECT 01 — CARTAL ================= -->
+  <section class="block reveal" id="cartal">
+    <div class="sec-head"><span class="sec-no">01 — Selected work</span></div>
+    <div class="proj">
+      <div class="proj__rail">
+        <div class="proj__num">01</div>
+        <dl class="meta">
+          <div class="mrow"><dt>Project</dt><dd>CarTal</dd></div>
+          <div class="mrow"><dt>Type</dt><dd>Web application</dd></div>
+          <div class="mrow"><dt>Role</dt><dd>Full-stack developer</dd></div>
+          <div class="mrow"><dt>Stack</dt><dd><span class="stack">Java · MySQL ·<br>HTML · CSS · JavaScript</span></dd></div>
+          <div class="mrow"><dt>Status</dt><dd>Ongoing · 2025–</dd></div>
+        </dl>
+      </div>
+      <div class="proj__body">
+        <h3 class="proj__title">Car Rental Booking System<span class="badge">Ongoing</span></h3>
+        <p class="proj__tag">Authentication · Booking engine · Admin tooling</p>
+        <p class="lead">A web-based car-rental platform built for university students. It covers the full journey — secure sign-in, a multi-step booking flow with vehicle search and filtering, booking history, and a loyalty-points scheme — paired with an admin side for fleet management, booking approvals, an availability calendar, and analytics.</p>
+        <p class="lead">The build leans on object-oriented design and database management, with a focus on the things that make software feel real: input validation, role-based access for students and administrators, and a clean, responsive interface.</p>
+        <ul class="highlights">
+          <li>Role-based authentication (student / admin) with field validation, password policy &amp; rate-limited lockout</li>
+          <li>Multi-step booking wizard with live car filtering by type and price</li>
+          <li>Loyalty points &amp; redeemable rewards</li>
+          <li>Admin analytics — revenue trend and booking distribution</li>
+          <li>Fleet management (CRUD) and a booking-approvals queue</li>
+          <li>Availability calendar and activity / error logging</li>
+        </ul>
+        <div class="gallery stagger">
+          <figure class="frame" style="--i:0">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">cartal.my / dashboard</span></div>
+            <img class="shot" src="assets/img/cartal-dashboard.webp" alt="CarTal student dashboard showing active booking, loyalty points and recent activity" loading="lazy">
+            <figcaption><b>Student dashboard.</b> Active booking, loyalty points and recent activity at a glance.</figcaption>
+          </figure>
+          <figure class="frame" style="--i:1">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">cartal.my / book</span></div>
+            <img class="shot" src="assets/img/cartal-booking.webp" alt="CarTal booking flow with available cars filtered by type and price" loading="lazy">
+            <figcaption><b>Booking flow.</b> Searching available cars with live filtering by type, price and rating.</figcaption>
+          </figure>
+          <figure class="frame" style="--i:2">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">cartal.my / admin</span></div>
+            <img class="shot" src="assets/img/cartal-admin.webp" alt="CarTal admin analytics dashboard with revenue chart and booking breakdown" loading="lazy">
+            <figcaption><b>Admin analytics.</b> Monthly revenue, fleet performance and bookings by vehicle.</figcaption>
+          </figure>
+          <figure class="frame" style="--i:3">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">cartal.my / admin / fleet</span></div>
+            <img class="shot" src="assets/img/cartal-fleet.webp" alt="CarTal fleet management screen listing vehicles with availability status" loading="lazy">
+            <figcaption><b>Fleet management.</b> Admin control over the vehicle inventory and availability.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ================= PROJECT 02 — CRISISLINEQ ================= -->
+  <section class="block reveal" id="crisis">
+    <div class="sec-head"><span class="sec-no">02 — Selected work</span></div>
+    <div class="proj">
+      <div class="proj__rail">
+        <div class="proj__num">02</div>
+        <dl class="meta">
+          <div class="mrow"><dt>Project</dt><dd>CrisisLineQ</dd></div>
+          <div class="mrow"><dt>Type</dt><dd>Java desktop app</dd></div>
+          <div class="mrow"><dt>Role</dt><dd>Developer · team project</dd></div>
+          <div class="mrow"><dt>Stack</dt><dd><span class="stack">Java (Swing) ·<br>custom data structures</span></dd></div>
+          <div class="mrow"><dt>Focus</dt><dd>Data Structures</dd></div>
+        </dl>
+      </div>
+      <div class="proj__body">
+        <h3 class="proj__title">Multi-Issue Emergency<br>Reporting &amp; Queue System<span class="badge calm">DSA</span></h3>
+        <p class="proj__tag">Custom linked list · FIFO queue · Role-based GUI</p>
+        <p class="lead">A desktop application for submitting and triaging emergency reports — water, electricity, natural disaster and health — and processing them through a queue. The standout is what's under the hood: a generic linked list and a queue derived from it, both implemented from scratch rather than using Java's built-in collections, to demonstrate core data-structure mechanics.</p>
+        <p class="lead">The interface is role-based: citizens submit and manage reports, while administrators work the queue in FIFO order, search records, and monitor live statistics. Built collaboratively with a focus on functionality and usability.</p>
+        <ul class="highlights">
+          <li>Generic <code>LinkedList&lt;E&gt;</code> + <code>Queue&lt;E&gt;</code> (enqueue / dequeue) built from scratch</li>
+          <li>Role-based interface — User &amp; Admin consoles</li>
+          <li>Create, display and search reports by keyword</li>
+          <li>FIFO queue processing with status tracking (pending → completed)</li>
+          <li>Live admin statistics — totals, pending and completed</li>
+          <li>Records loaded from a persistent data file</li>
+        </ul>
+        <a class="demo-btn" href="demo/crisislineq.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Try the interactive demo
+        </a>
+        <p class="demo-hint">A browser version of the app · admin password: <code>admin123</code></p>
+        <div class="gallery stagger">
+          <figure class="frame" style="--i:0">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">CrisisLineQ — Welcome</span></div>
+            <img class="shot" src="assets/img/crisis-welcome.webp" alt="CrisisLineQ role selection screen for User and Admin" loading="lazy">
+            <figcaption><b>Entry point.</b> Role-based access for citizens and administrators.</figcaption>
+          </figure>
+          <figure class="frame" style="--i:1">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">CrisisLineQ — New Report</span></div>
+            <img class="shot" src="assets/img/crisis-new-report.webp" alt="CrisisLineQ new emergency report form" loading="lazy">
+            <figcaption><b>Submit a report.</b> Capture category, location and description.</figcaption>
+          </figure>
+          <figure class="frame span2" style="--i:2">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">CrisisLineQ — All Reports</span></div>
+            <img class="shot" src="assets/img/crisis-all-reports.webp" alt="CrisisLineQ table of all 20 emergency reports with colour-coded status" loading="lazy">
+            <figcaption><b>All reports.</b> Twenty records with colour-coded status, rendered straight from the data store.</figcaption>
+          </figure>
+          <figure class="frame" style="--i:3">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">CrisisLineQ — Admin Console</span></div>
+            <img class="shot" src="assets/img/crisis-admin.webp" alt="CrisisLineQ admin console showing live statistics and queue controls" loading="lazy">
+            <figcaption><b>Admin console.</b> Live statistics and queue controls.</figcaption>
+          </figure>
+          <figure class="frame" style="--i:4">
+            <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">CrisisLineQ — Process Queue</span></div>
+            <img class="shot" src="assets/img/crisis-process.webp" alt="CrisisLineQ processing the queue, marking a report completed" loading="lazy">
+            <figcaption><b>Process the queue.</b> FIFO triage — pending to completed, one report at a time.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ================= PROJECT 03 — CYBERSECURITY ================= -->
+  <section class="block reveal" id="cyber">
+    <div class="sec-head"><span class="sec-no">03 — Selected work</span></div>
+    <div class="proj">
+      <div class="proj__rail">
+        <div class="proj__num">03</div>
+        <dl class="meta">
+          <div class="mrow"><dt>Project</dt><dd>Phishing Awareness</dd></div>
+          <div class="mrow"><dt>Type</dt><dd>Attack simulation</dd></div>
+          <div class="mrow"><dt>Role</dt><dd>Security researcher · team</dd></div>
+          <div class="mrow"><dt>Toolkit</dt><dd><span class="stack">Kali Linux · Sherlock ·<br>HIBP · Zphisher · SET</span></dd></div>
+          <div class="mrow"><dt>Course</dt><dd>ITT320 · 2025–26</dd></div>
+        </dl>
+      </div>
+      <div class="proj__body">
+        <h3 class="proj__title">Cybersecurity Awareness<br>Demonstration</h3>
+        <p class="proj__tag">Phishing kill-chain · Defensive security</p>
+        <p class="lead">A controlled, ethics-bound demonstration of how a phishing / email-scam attack actually unfolds — built so that people and organisations can recognise the warning signs and defend against them. This section walks the attack-simulation phase, the part of the report that motivates every countermeasure that follows.</p>
+        <div class="note"><b>Conducted safely.</b> The entire exercise ran in an isolated lab against a consenting teammate's dummy account — no real targets, no real data. The full coursework report pairs each step here with defences such as SpamAssassin filtering, OpenDNS / Cisco Umbrella, multi-factor authentication and user training.</div>
+
+        <div class="chain">
+          <div class="chain__lure">
+            <p class="lure-cap">The lure — what the target sees</p>
+            <figure class="frame lab">
+              <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">TARGET INBOX · <span class="ph">DELIVERY</span></span></div>
+              <img class="shot" src="assets/img/phish-email.webp" alt="Phishing email impersonating PayPal received in the target inbox" loading="lazy">
+              <figcaption><b>The phishing email lands.</b> A spoofed “PayPal” alert manufacturing urgency — “activate your account within 24 hours.”</figcaption>
+            </figure>
+          </div>
+
+          <div class="steps">
+            <div>
+              <div class="stepno"><b>01</b> Footprinting <span class="ln"></span> OSINT</div>
+              <figure class="frame lab">
+                <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">kali@lab — <span class="ph">sherlock</span></span></div>
+                <img class="shot pad" src="assets/img/phish-sherlock.webp" alt="Sherlock OSINT tool enumerating a username across many platforms" loading="lazy">
+                <figcaption><b>Map the target.</b> Sherlock hunts a username across hundreds of platforms to surface a real identity.</figcaption>
+              </figure>
+            </div>
+            <div>
+              <div class="stepno"><b>02</b> Scanning <span class="ln"></span> exposure</div>
+              <figure class="frame lab">
+                <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">have i been pwned — <span class="ph">breach check</span></span></div>
+                <img class="shot pad" src="assets/img/phish-hibp.webp" alt="Have I Been Pwned showing the address appears in four data breaches" loading="lazy">
+                <figcaption><b>Assess weakness.</b> Have I Been Pwned flags prior breach exposure for the address.</figcaption>
+              </figure>
+            </div>
+            <div>
+              <div class="stepno"><b>03</b> Exploitation <span class="ln"></span> clone</div>
+              <figure class="frame lab">
+                <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">kali@lab — <span class="ph">zphisher</span></span></div>
+                <img class="shot pad" src="assets/img/phish-zphisher.webp" alt="Zphisher tool menu used to clone a trusted login page" loading="lazy">
+                <figcaption><b>Build the trap.</b> Zphisher clones a trusted login page; the Social-Engineer Toolkit sends the lure.</figcaption>
+              </figure>
+            </div>
+            <div>
+              <div class="stepno"><b>04</b> Result <span class="ln"></span> capture</div>
+              <figure class="frame lab">
+                <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftitle">kali@lab — <span class="ph">credentials captured</span></span></div>
+                <img class="shot pad" src="assets/img/phish-capture.webp" alt="Attacker console displaying credentials submitted on the fake login page" loading="lazy">
+                <figcaption><b>The payoff.</b> Submitted credentials appear at the attacker console — exactly what the report's defences are designed to stop.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="fglow"></div>
+  <div class="wrap foot-in">
+    <p class="foot-k">Say hello</p>
+    <h2>Let's<br>connect.</h2>
+    <a class="bigmail" href="mailto:mazarinafitriyah@gmail.com">mazarinafitriyah@gmail.com</a>
+    <div class="foot-links">
+      <a href="mailto:mazarinafitriyah@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <a href="https://www.linkedin.com/in/mazarina-fitriyah-idris" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4"/></svg>LinkedIn</a>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kepong, Selangor</span>
+      <a class="totop" href="#top">↑ Back to top</a>
+    </div>
+    <p style="margin-top:34px; font-family:var(--mono); font-size:.74rem; color:var(--char-mut); letter-spacing:.04em">Designed &amp; built by Mazarina Fitriyah Binti Idris · 2026</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <button class="lb-x" id="lbX" type="button" aria-label="Close">✕</button>
+  <button class="lb-prev" id="lbPrev" type="button" aria-label="Previous screenshot">‹</button>
+  <button class="lb-next" id="lbNext" type="button" aria-label="Next screenshot">›</button>
+</dialog>
+
+<script>
+  // sticky nav shadow + reading progress
+  const nav = document.getElementById('nav');
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // theme toggle (remembers choice; falls back to system setting)
+  const root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = isDark ? 'light' : 'dark';
+    try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
+  });
+
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn'), mnav = document.getElementById('mnav');
+  const setMenu = open => { mnav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  menuBtn.addEventListener('click', () => setMenu(!mnav.classList.contains('open')));
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if(!nav.contains(e.target)) setMenu(false); });
+
+  // highlight the nav link for the section in view
+  const links = [...document.querySelectorAll('nav.links a.lk')];
+  const secIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('active', l.dataset.sec.split(' ').includes(e.target.id)));
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  ['hero','about','cartal','crisis','cyber'].forEach(id => { const s = document.getElementById(id); if(s) secIO.observe(s); });
+
+  // screenshot lightbox
+  const shots = [...document.querySelectorAll('img.shot')];
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  let cur = 0;
+  const showShot = i => {
+    cur = (i + shots.length) % shots.length;
+    const s = shots[cur];
+    lbImg.src = s.src; lbImg.alt = s.alt;
+    const cap = s.closest('figure')?.querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : s.alt;
+  };
+  shots.forEach((s, i) => s.addEventListener('click', () => { showShot(i); lb.showModal(); }));
+  document.getElementById('lbX').onclick = () => lb.close();
+  document.getElementById('lbPrev').onclick = () => showShot(cur - 1);
+  document.getElementById('lbNext').onclick = () => showShot(cur + 1);
+  lb.addEventListener('click', e => { if(e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if(e.key === 'ArrowLeft') showShot(cur - 1);
+    if(e.key === 'ArrowRight') showShot(cur + 1);
+  });
+
+  // scroll reveals
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal, .stagger').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
